@@ -12,7 +12,28 @@
 #include "hnswlib/hnswlib/hnswlib.h"
 #include "flat_scan.h"
 // 可以自行添加需要的头文件
-
+#include "wrapper.h" 
+#include "8-way-Flat-SIMD.h"
+//#include "16-way-Flat-SIMD.h"
+//#include "FMA.h"
+//#include "unroll.h"
+//#include "cache.h"
+//#include "fast.h"
+//#include "sq_search.h"
+//#include "sq_quantize.h"
+//#include "sq_coarse_search.h"
+//#include "sq_final_search.h"
+//#include "sq_simd_search.h"
+//#include "sq_opt_v3.h"
+//#include "sq_ultra_v4.h"
+//#include "pq_baseline.h"
+//#include "pq_centroid_simd.h"
+//#include "pq_simd_soa.h"
+//#include "pq_simd_soa_cv.h"
+//#include "pq_simd_block.h"
+//#include "pq_lut.h"
+//#include "pq_advanced_encoding.h"
+//#include "PQ.h"
 using namespace hnswlib;
 
 template<typename T>
@@ -85,7 +106,7 @@ int main(int argc, char *argv[])
     // 下面是一个构建hnsw索引的示例
     // build_index(base, base_number, vecdim);
 
-    
+
     // 查询测试代码
     for(int i = 0; i < test_number; ++i) {
         const unsigned long Converter = 1000 * 1000;
@@ -94,7 +115,8 @@ int main(int argc, char *argv[])
 
         // 该文件已有代码中你只能修改该函数的调用方式
         // 可以任意修改函数名，函数参数或者改为调用成员函数，但是不能修改函数返回值。
-        auto res = flat_search(base, test_query + i*vecdim, base_number, vecdim, k);
+        auto res = flat_search_8(base, test_query + i*vecdim, base_number, vecdim, k);
+
 
         struct timeval newVal;
         ret = gettimeofday(&newVal, NULL);
@@ -105,7 +127,6 @@ int main(int argc, char *argv[])
             int t = test_gt[j + i*test_gt_d];
             gtset.insert(t);
         }
-
         size_t acc = 0;
         while (res.size()) {   
             int x = res.top().second;
